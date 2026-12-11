@@ -315,7 +315,7 @@
         "ac": 18,
         "speed": 9,
         "ficha": "Iniciativa -1.",
-        "resist": "",
+        "resist": "Contundente",
         "attacks": [
           {
             "name": "Golpe",
@@ -705,7 +705,7 @@
         "ac": 14,
         "speed": 9,
         "ficha": "",
-        "resist": "",
+        "resist": "Perforante",
         "attacks": [
           {
             "name": "Rifle",
@@ -812,60 +812,79 @@
     "name": "Cueva final",
     "monsters": [
       {
-        "name": "Ciego",
+        "name": "Veyna (Mago nivel 3)",
         "type": "enemigo",
-        "maxHp": 30,
-        "initiative": 3,
-        "ac": 13,
+        "maxHp": 33,
+        "initiative": 10,
+        "ac": 15,
         "speed": 9,
-        "ficha": "Iniciativa -1. Usa Grito Desesperado al llegar a 10 de vida.",
+        "ficha": "NPC aliada/aventurera perdida. Iniciativa +2. Bonif. competencia +2. CD de salvación 13, ataque mágico +5.",
         "resist": "",
         "attacks": [
           {
-            "name": "Garra",
+            "name": "Bastón",
+            "mod": "1",
+            "dmg": "1d6-1"
+          },
+          {
+            "name": "Rayo de escarcha",
             "mod": "5",
-            "dmg": "1d6+2"
+            "dmg": "1d8"
+          },
+          {
+            "name": "Proyectil mágico",
+            "mod": "",
+            "dmg": "3x(1d4+1)"
           }
         ],
         "stats": {
-          "fue": "",
-          "des": "",
-          "con": "",
-          "int": "",
-          "sab": "",
-          "car": ""
+          "fue": 8,
+          "des": 14,
+          "con": 14,
+          "int": 16,
+          "sab": 13,
+          "car": 12
         },
         "saves": "",
         "immune": "",
         "vuln": "",
-        "traits": [],
+        "traits": [
+          {
+            "name": "Lanzamiento de conjuros",
+            "text": "CD 13, ataque +5. Trucos: Rayo de escarcha, Mano de mago, Prestidigitación. Nivel 1: Escudo, Proyectil mágico, Armadura de mago, Detectar magia. Nivel 2: Paso brumoso, Inmovilizar persona. Espacios: nivel 1: 4, nivel 2: 2."
+          }
+        ],
         "actions": [
           {
-            "name": "Garra",
-            "text": "+5, 1d6+2."
+            "name": "Bastón",
+            "text": "+1 al ataque, alcance 1,5 m. 1d6-1 contundente."
           },
           {
-            "name": "Grito Desesperado",
-            "text": "TS CON 15; si no superan, reciben 1d10 de daño psíquico y quedan desorientados por un turno: -10 pies de movimiento. Lo hace al llegar a 10 de vida."
+            "name": "Rayo de escarcha",
+            "text": "+5 al ataque, alcance 18 m. 1d8 frío y reduce 3 m la velocidad del objetivo."
+          },
+          {
+            "name": "Proyectil mágico",
+            "text": "Alcance 36 m. 3 proyectiles de 1d4+1 fuerza, impacto automático."
           }
         ],
         "reactions": [],
         "legendary": []
       },
       {
-        "name": "Ciego 2",
+        "name": "Soldado pesado",
         "type": "enemigo",
-        "maxHp": 30,
-        "initiative": 3,
-        "ac": 13,
+        "maxHp": 70,
+        "initiative": 10,
+        "ac": 16,
         "speed": 9,
-        "ficha": "Iniciativa -1. Usa Grito Desesperado al llegar a 10 de vida.",
-        "resist": "",
+        "ficha": "",
+        "resist": "Perforante",
         "attacks": [
           {
-            "name": "Garra",
-            "mod": "5",
-            "dmg": "1d6+2"
+            "name": "Estoque",
+            "mod": "",
+            "dmg": "1d8+5"
           }
         ],
         "stats": {
@@ -882,192 +901,16 @@
         "traits": [],
         "actions": [
           {
-            "name": "Garra",
-            "text": "+5, 1d6+2."
+            "name": "Estoque",
+            "text": "1d8+5."
           },
           {
-            "name": "Grito Desesperado",
-            "text": "TS CON 15; si no superan, reciben 1d10 de daño psíquico y quedan desorientados por un turno: -10 pies de movimiento. Lo hace al llegar a 10 de vida."
-          }
-        ],
-        "reactions": [],
-        "legendary": []
-      },
-      {
-        "name": "Minero 2",
-        "type": "enemigo",
-        "maxHp": 25,
-        "initiative": 5,
-        "ac": 12,
-        "speed": 9,
-        "ficha": "Iniciativa +0.",
-        "resist": "",
-        "attacks": [
-          {
-            "name": "Pico",
-            "mod": "3",
-            "dmg": "1d4+2"
-          }
-        ],
-        "stats": {
-          "fue": "",
-          "des": "",
-          "con": "",
-          "int": "",
-          "sab": "",
-          "car": ""
-        },
-        "saves": "",
-        "immune": "",
-        "vuln": "",
-        "traits": [],
-        "actions": [
-          {
-            "name": "Pico",
-            "text": "+3, 1d4+2."
+            "name": "Pociones de curación (3)",
+            "text": "1d6+3 cada una."
           },
           {
-            "name": "Flash de linterna",
-            "text": "TS SAB 10; si no superan, cegado por un turno."
-          },
-          {
-            "name": "Empujón con el pico (Recarga 5-6)",
-            "text": "Te empujan 5 pies con el pico."
-          }
-        ],
-        "reactions": [],
-        "legendary": []
-      },
-      {
-        "name": "Minero 3",
-        "type": "enemigo",
-        "maxHp": 25,
-        "initiative": 20,
-        "ac": 12,
-        "speed": 9,
-        "ficha": "Iniciativa +0.",
-        "resist": "",
-        "attacks": [
-          {
-            "name": "Pico",
-            "mod": "3",
-            "dmg": "1d4+2"
-          }
-        ],
-        "stats": {
-          "fue": "",
-          "des": "",
-          "con": "",
-          "int": "",
-          "sab": "",
-          "car": ""
-        },
-        "saves": "",
-        "immune": "",
-        "vuln": "",
-        "traits": [],
-        "actions": [
-          {
-            "name": "Pico",
-            "text": "+3, 1d4+2."
-          },
-          {
-            "name": "Flash de linterna",
-            "text": "TS SAB 10; si no superan, cegado por un turno."
-          },
-          {
-            "name": "Empujón con el pico (Recarga 5-6)",
-            "text": "Te empujan 5 pies con el pico."
-          }
-        ],
-        "reactions": [],
-        "legendary": []
-      },
-      {
-        "name": "Minero 4",
-        "type": "enemigo",
-        "maxHp": 25,
-        "initiative": 15,
-        "ac": 12,
-        "speed": 9,
-        "ficha": "Iniciativa +0.",
-        "resist": "",
-        "attacks": [
-          {
-            "name": "Pico",
-            "mod": "3",
-            "dmg": "1d4+2"
-          }
-        ],
-        "stats": {
-          "fue": "",
-          "des": "",
-          "con": "",
-          "int": "",
-          "sab": "",
-          "car": ""
-        },
-        "saves": "",
-        "immune": "",
-        "vuln": "",
-        "traits": [],
-        "actions": [
-          {
-            "name": "Pico",
-            "text": "+3, 1d4+2."
-          },
-          {
-            "name": "Flash de linterna",
-            "text": "TS SAB 10; si no superan, cegado por un turno."
-          },
-          {
-            "name": "Empujón con el pico (Recarga 5-6)",
-            "text": "Te empujan 5 pies con el pico."
-          }
-        ],
-        "reactions": [],
-        "legendary": []
-      },
-      {
-        "name": "Minero 5",
-        "type": "enemigo",
-        "maxHp": 25,
-        "initiative": 12,
-        "ac": 12,
-        "speed": 9,
-        "ficha": "Iniciativa +0.",
-        "resist": "",
-        "attacks": [
-          {
-            "name": "Pico",
-            "mod": "3",
-            "dmg": "1d4+2"
-          }
-        ],
-        "stats": {
-          "fue": "",
-          "des": "",
-          "con": "",
-          "int": "",
-          "sab": "",
-          "car": ""
-        },
-        "saves": "",
-        "immune": "",
-        "vuln": "",
-        "traits": [],
-        "actions": [
-          {
-            "name": "Pico",
-            "text": "+3, 1d4+2."
-          },
-          {
-            "name": "Flash de linterna",
-            "text": "TS SAB 10; si no superan, cegado por un turno."
-          },
-          {
-            "name": "Empujón con el pico (Recarga 5-6)",
-            "text": "Te empujan 5 pies con el pico."
+            "name": "Embestida",
+            "text": "Corre hacia el objetivo y hace un ataque; si acierta, suma 1d8."
           }
         ],
         "reactions": [],
@@ -1076,12 +919,12 @@
       {
         "name": "Soldado General",
         "type": "enemigo",
-        "maxHp": 35,
-        "initiative": 16,
+        "maxHp": 55,
+        "initiative": 19,
         "ac": 14,
         "speed": 9,
         "ficha": "",
-        "resist": "",
+        "resist": "Perforante",
         "attacks": [
           {
             "name": "Rifle",
@@ -1123,24 +966,19 @@
         "legendary": []
       },
       {
-        "name": "Murciélago de la Catástrofe",
+        "name": "Abominación del Ojo",
         "type": "enemigo",
-        "maxHp": 35,
-        "initiative": 16,
-        "ac": 13,
-        "speed": 3,
-        "ficha": "Velocidad 3 m / vuelo 15 m. Iniciativa +3.",
+        "maxHp": 200,
+        "initiative": 19,
+        "ac": 16,
+        "speed": 6,
+        "ficha": "CA 13 cuando está expuesto. Táctica: controla a los PJ desde atrás, castiga grupos con el pulso y aprovecha a sus subordinados para protegerse. Cuando queda expuesto, el grupo puede concentrar sus ataques para derrotarlo.",
         "resist": "",
         "attacks": [
           {
-            "name": "Mordida",
-            "mod": "5",
-            "dmg": "1d6+3"
-          },
-          {
-            "name": "Escupitajo",
-            "mod": "5",
-            "dmg": "1d6+3"
+            "name": "Rayo del Ojo",
+            "mod": "7",
+            "dmg": "3d8+2"
           }
         ],
         "stats": {
@@ -1156,30 +994,39 @@
         "vuln": "",
         "traits": [
           {
-            "name": "Chillido (1/combate)",
-            "text": "Criaturas a 3 m, TS CON CD 13 o tienen desventaja en su próximo ataque."
+            "name": "Vínculo de Sufrimiento",
+            "text": "Recibe la mitad del daño directo. Recibe el mismo daño psíquico que sus subordinados controlados, máx. 25 por ronda."
           },
           {
-            "name": "Evasión Aérea",
-            "text": "Después de recibir un ataque de oportunidad, puede volar 3 m."
+            "name": "Ojo Expuesto",
+            "text": "Si recibe 20+ de daño por vínculo en una ronda, pierde la resistencia y su CA baja a 13 hasta el final de la siguiente ronda."
+          },
+          {
+            "name": "Regeneración",
+            "text": "Recupera 8 PG al inicio de su turno si no recibió daño desde el final de su turno anterior."
           }
         ],
         "actions": [
           {
-            "name": "Multiataque",
-            "text": "2 ataques."
+            "name": "Rayo del Ojo",
+            "text": "+7 al ataque, alcance 18 m. Impacto: 3d8+2 psíquico."
           },
           {
-            "name": "Mordida",
-            "text": "+5, 1d6+3 perforante."
+            "name": "Dominación Ocular (Rec. 5-6)",
+            "text": "TS SAB CD 15. Fallo: hechizado y controlado. Repite TS al final de cada turno. Máx. 2 PJ controlados."
           },
           {
-            "name": "Escupitajo",
-            "text": "+5, 1d6+3 perforante."
+            "name": "Pulso de Pesadilla (Rec. 5-6)",
+            "text": "Radio 6 m, TS CON CD 15. Fallo: 4d6 psíquico y Derribado. Éxito: mitad de daño."
           }
         ],
         "reactions": [],
-        "legendary": []
+        "legendary": [
+          {
+            "name": "Orden Brutal (1/ronda)",
+            "text": "Un enemigo controlado se mueve hasta la mitad de su velocidad y realiza un ataque."
+          }
+        ]
       }
     ]
   }
