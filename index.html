@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maestro de Combate — D&D</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <h1>⚔️ Maestro de Combate</h1>
+      <p>Gestor de iniciativa y vida para el DM</p>
+    </div>
+
+    <div class="turn-bar">
+      <button id="btn-prev" class="btn ghost round-btn" title="Turno anterior">◀</button>
+      <div class="turn-info">
+        <span class="turn-label">Ronda</span>
+        <span id="round-number" class="round-number">1</span>
+      </div>
+      <div class="turn-info wide">
+        <span class="turn-label">Turno de</span>
+        <div class="turn-name-row">
+          <span class="turn-dot" id="current-turn-dot"></span>
+          <strong id="current-turn-name">—</strong>
+        </div>
+      </div>
+      <button id="btn-next" class="btn gold round-btn" title="Turno siguiente">▶</button>
+      <button id="btn-undo" class="btn ghost round-btn" title="Deshacer último cambio de vida">↩</button>
+      <button id="btn-setup" class="btn ghost round-btn" title="Mostrar u ocultar el panel de armado (Añadir, Biblioteca, Combates)">☰</button>
+    </div>
+  </header>
+
+  <main class="board">
+    <!-- Izquierda: orden de iniciativa -->
+    <aside id="col-init" class="col">
+      <div class="col-head">
+        <h2>Iniciativa</h2>
+        <div class="inline-group">
+          <button id="btn-init-all" class="btn mini ghost" title="Tirar iniciativa a los que no tienen">🎲 Tirar</button>
+          <button id="btn-reset" class="btn mini ghost danger" title="Borrar todo el combate">✕ Limpiar</button>
+        </div>
+      </div>
+      <div id="combat-list" class="combat-list"></div>
+      <div id="combat-empty" class="empty-state">
+        El combate está vacío. Añadí jugadores y enemigos desde el panel de la derecha.
+      </div>
+    </aside>
+
+    <!-- Centro: detalle del combatiente visto (el del turno por defecto) -->
+    <section id="focus-section" class="col col-detail"></section>
+
+    <!-- Derecha: armado del combate -->
+    <aside id="col-setup" class="col">
+      <nav class="tabs" role="tablist">
+        <button class="tab" data-tab="add" role="tab">＋ Añadir</button>
+        <button class="tab" data-tab="lib" role="tab">📚 Biblioteca</button>
+        <button class="tab" data-tab="enc" role="tab">⚔ Combates</button>
+        <button class="tab" data-tab="party" role="tab">🛡 Jugadores</button>
+      </nav>
+      <div id="tab-add" class="tab-panel">
+        <section class="card add-form" id="add-section">
+      <h2>Añadir al combate</h2>
+      <p class="section-desc">Sumá jugadores y enemigos a la mesa con el nombre y la vida máxima.</p>
+      <div class="form-row">
+        <label class="grow">
+          <span>Nombre</span>
+          <input type="text" id="inp-name" placeholder="Goblin, Arwyn, Ogro..." autocomplete="off">
+        </label>
+        <label>
+          <span>Tipo</span>
+          <select id="inp-type">
+            <option value="jugador">Jugador</option>
+            <option value="enemigo" selected>Enemigo</option>
+          </select>
+        </label>
+        <label>
+          <span>Vida máxima</span>
+          <input type="number" id="inp-maxhp" min="1" value="10" step="1">
+        </label>
+        <label>
+          <span>Iniciativa</span>
+          <div class="inline-group">
+            <input type="number" id="inp-init" min="0" max="30" placeholder="—" step="1">
+            <button id="btn-roll" class="btn ghost d20" type="button" title="Tirar d20">🎲</button>
+          </div>
+        </label>
+        <button id="btn-add" class="btn gold add-btn" type="button">+ Añadir</button>
+      </div>
+      <p class="hint">También podés presionar <kbd>Enter</kbd> para añadir rápido.</p>
+    </section>
+      </div>
+      <div id="tab-lib" class="tab-panel" hidden>
+        <section class="card" id="lib-section">
+      <div class="section-title">
+        <h2>📚 Biblioteca de enemigos</h2>
+        <div class="inline-group lib-copies" title="Copias que se añaden de una vez">
+          <span class="lib-copies-label">Copias</span>
+          <input type="number" id="lib-copies" min="1" max="20" value="1" step="1">
+        </div>
+      </div>
+
+      <p class="section-desc">Guardá criaturas para reutilizarlas en cualquier combate con su CA, ataque y velocidad. En una ficha de enemigo, tocá 💾 para guardarla.</p>
+
+      <div class="inline-group lib-tools">
+        <button id="lib-new" class="btn ghost" type="button">＋ Nuevo monstruo</button>
+        <button id="site-data" class="btn ghost" type="button" title="Importar la biblioteca y los combates incluidos en el sitio (carpeta datos)">🌐 Cargar datos del sitio</button>
+        <button id="lib-export" class="btn ghost" type="button" title="Descargar la biblioteca como archivo">⬇ Exportar</button>
+        <button id="lib-import-btn" class="btn ghost" type="button" title="Cargar una biblioteca desde un archivo">⬆ Importar</button>
+        <input type="file" id="lib-import" accept=".json,application/json" hidden>
+      </div>
+      <div id="lib-list" class="lib-list"></div>
+      <div id="lib-empty" class="empty-state small">Aún no guardaste enemigos. En una ficha de enemigo, tocá 💾 Guardar en biblioteca.</div>
+    </section>
+      </div>
+      <div id="tab-enc" class="tab-panel" hidden>
+        <section class="card" id="enc-section">
+          <div class="section-title"><h2>⚔ Combates guardados</h2></div>
+          <p class="section-desc">Armá la mesa con tus enemigos y guardala con un nombre para cargarla antes de la sesión. Se guardan solo los enemigos: los jugadores se quedan en la mesa.</p>
+          <div class="inline-group enc-save">
+            <input type="text" id="enc-name" placeholder="Ej: Cueva — túnel secreto" autocomplete="off">
+            <button id="enc-save" class="btn gold" type="button">Guardar</button>
+          </div>
+          <div class="inline-group lib-tools">
+            <button id="enc-export" class="btn ghost" type="button" title="Descargar los combates como archivo">⬇ Exportar</button>
+            <button id="enc-import-btn" class="btn ghost" type="button" title="Cargar combates desde un archivo">⬆ Importar</button>
+            <input type="file" id="enc-import" accept=".json,application/json" hidden>
+          </div>
+          <div id="enc-list" class="lib-list"></div>
+          <div id="enc-empty" class="empty-state small">Aún no guardaste combates. Armá la mesa, escribí un nombre y tocá Guardar.</div>
+        </section>
+      </div>
+      <div id="tab-party" class="tab-panel" hidden>
+        <section class="card" id="party-section">
+      <div class="section-title">
+        <h2>Estado de los jugadores</h2>
+        <span id="party-summary" class="party-summary"></span>
+      </div>
+      <p class="section-desc">Vida, condición y PG temporales de tu grupo de héroes, de un vistazo.</p>
+      <div id="party-list" class="party-list"></div>
+      <div id="party-empty" class="empty-state small">Añadí jugadores para ver su estado aquí.</div>
+    </section>
+      </div>
+    </aside>
+  </main>
+
+  <div id="windows" class="windows"></div>
+  <div id="cond-backdrop" class="cond-backdrop" hidden></div>
+  <div id="cond-pop" class="cond-pop" hidden></div>
+  <div id="turn-announce" class="turn-announce">
+    <div class="ta-inner">
+      <span class="ta-label">Turno de</span>
+      <span class="ta-name">—</span>
+      <span class="ta-type"></span>
+    </div>
+  </div>
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <dialog id="monster-editor" class="monster-editor"></dialog>
+
+  <script src="monster.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

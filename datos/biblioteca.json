@@ -1,0 +1,600 @@
+[
+  {
+    "name": "Veyna (Mago nivel 3)",
+    "type": "enemigo",
+    "maxHp": 33,
+    "ac": 15,
+    "speed": 9,
+    "attacks": [
+      {
+        "name": "Bastón",
+        "mod": "1",
+        "dmg": "1d6-1"
+      },
+      {
+        "name": "Rayo de escarcha",
+        "mod": "5",
+        "dmg": "1d8"
+      },
+      {
+        "name": "Proyectil mágico",
+        "mod": "",
+        "dmg": "3x(1d4+1)"
+      }
+    ],
+    "ficha": "NPC aliada/aventurera perdida. Iniciativa +2. Bonif. competencia +2. CD de salvación 13, ataque mágico +5.",
+    "resist": "",
+    "stats": {
+      "fue": 8,
+      "des": 14,
+      "con": 14,
+      "int": 16,
+      "sab": 13,
+      "car": 12
+    },
+    "saves": "",
+    "immune": "",
+    "vuln": "",
+    "traits": [
+      {
+        "name": "Lanzamiento de conjuros",
+        "text": "CD 13, ataque +5. Trucos: Rayo de escarcha, Mano de mago, Prestidigitación. Nivel 1: Escudo, Proyectil mágico, Armadura de mago, Detectar magia. Nivel 2: Paso brumoso, Inmovilizar persona. Espacios: nivel 1: 4, nivel 2: 2."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bastón",
+        "text": "+1 al ataque, alcance 1,5 m. 1d6-1 contundente."
+      },
+      {
+        "name": "Rayo de escarcha",
+        "text": "+5 al ataque, alcance 18 m. 1d8 frío y reduce 3 m la velocidad del objetivo."
+      },
+      {
+        "name": "Proyectil mágico",
+        "text": "Alcance 36 m. 3 proyectiles de 1d4+1 fuerza, impacto automático."
+      }
+    ],
+    "reactions": [],
+    "legendary": [],
+    "id": "s2-01"
+  },
+  {
+    "name": "Ogro de Carne",
+    "type": "enemigo",
+    "maxHp": 90,
+    "ac": 18,
+    "speed": 9,
+    "attacks": [
+      {
+        "name": "Golpe",
+        "mod": "6",
+        "dmg": "2d8+4"
+      },
+      {
+        "name": "Embestida",
+        "mod": "6",
+        "dmg": "2d6+4"
+      }
+    ],
+    "ficha": "Iniciativa -1.",
+    "resist": "",
+    "stats": {
+      "fue": "",
+      "des": "",
+      "con": "",
+      "int": "",
+      "sab": "",
+      "car": ""
+    },
+    "saves": "",
+    "immune": "",
+    "vuln": "",
+    "traits": [
+      {
+        "name": "Carne Recosida",
+        "text": "Al bajar a 40 PG o menos, recupera 10 PG (1 vez)."
+      },
+      {
+        "name": "Lento",
+        "text": "Desventaja para evitar ser derribado."
+      },
+      {
+        "name": "Absorción (Recarga 5-6)",
+        "text": "Absorbe en su carne la mitad del daño."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiataque",
+        "text": "1 ataque de Golpe."
+      },
+      {
+        "name": "Golpe",
+        "text": "+6, 2d8+4 contundente."
+      },
+      {
+        "name": "Embestida",
+        "text": "+6, 2d6+4 contundente; empuja 3 m."
+      }
+    ],
+    "reactions": [],
+    "legendary": [],
+    "id": "s2-02"
+  },
+  {
+    "name": "Guerrero de los Dobles",
+    "type": "enemigo",
+    "maxHp": 65,
+    "ac": 16,
+    "speed": 9,
+    "attacks": [
+      {
+        "name": "Hacha",
+        "mod": "6",
+        "dmg": "1d10+4"
+      },
+      {
+        "name": "Espada",
+        "mod": "6",
+        "dmg": "1d8+4"
+      }
+    ],
+    "ficha": "Iniciativa +3.",
+    "resist": "",
+    "stats": {
+      "fue": "",
+      "des": "",
+      "con": "",
+      "int": "",
+      "sab": "",
+      "car": ""
+    },
+    "saves": "",
+    "immune": "",
+    "vuln": "",
+    "traits": [
+      {
+        "name": "Doble (1/combate)",
+        "text": "Crea una copia con 20 PG. Desaparece al llegar a 0 PG."
+      },
+      {
+        "name": "Cambio de objetivo",
+        "text": "Cuando una criatura falla un ataque contra él mientras está junto a su copia, se mueve 3 m sin provocar ataques de oportunidad."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiataque",
+        "text": "2 ataques, uno con cada arma."
+      },
+      {
+        "name": "Hacha",
+        "text": "+6, 1d10+4 cortante."
+      },
+      {
+        "name": "Espada",
+        "text": "+6, 1d8+4 cortante."
+      }
+    ],
+    "reactions": [],
+    "legendary": [],
+    "id": "s2-03"
+  },
+  {
+    "name": "Cíclope Volador",
+    "type": "enemigo",
+    "maxHp": 45,
+    "ac": 14,
+    "speed": 9,
+    "attacks": [
+      {
+        "name": "Garra",
+        "mod": "5",
+        "dmg": "1d8+3"
+      },
+      {
+        "name": "Rayo ocular",
+        "mod": "5",
+        "dmg": "2d6+3"
+      }
+    ],
+    "ficha": "Velocidad 9 m / vuelo 12 m. Iniciativa +2.",
+    "resist": "",
+    "stats": {
+      "fue": "",
+      "des": "",
+      "con": "",
+      "int": "",
+      "sab": "",
+      "car": ""
+    },
+    "saves": "",
+    "immune": "",
+    "vuln": "",
+    "traits": [
+      {
+        "name": "Mirada Cegadora (1/combate)",
+        "text": "Criatura a 9 m, TS CON CD 13 o queda Cegada hasta el final de su próximo turno."
+      },
+      {
+        "name": "Vuelo Rasante",
+        "text": "Si vuela 6 m hacia un objetivo y acierta con Garra, puede empujarlo 3 m."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiataque",
+        "text": "2 ataques: 2 Garras o Garra + Rayo ocular."
+      },
+      {
+        "name": "Garra",
+        "text": "+5, 1d8+3 cortante."
+      },
+      {
+        "name": "Rayo ocular",
+        "text": "+5, 2d6+3 energía, 18 m."
+      }
+    ],
+    "reactions": [],
+    "legendary": [],
+    "id": "s2-04"
+  },
+  {
+    "name": "Murciélago de la Catástrofe",
+    "type": "enemigo",
+    "maxHp": 35,
+    "ac": 13,
+    "speed": 3,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "mod": "5",
+        "dmg": "1d6+3"
+      },
+      {
+        "name": "Escupitajo",
+        "mod": "5",
+        "dmg": "1d6+3"
+      }
+    ],
+    "ficha": "Velocidad 3 m / vuelo 15 m. Iniciativa +3.",
+    "resist": "",
+    "stats": {
+      "fue": "",
+      "des": "",
+      "con": "",
+      "int": "",
+      "sab": "",
+      "car": ""
+    },
+    "saves": "",
+    "immune": "",
+    "vuln": "",
+    "traits": [
+      {
+        "name": "Chillido (1/combate)",
+        "text": "Criaturas a 3 m, TS CON CD 13 o tienen desventaja en su próximo ataque."
+      },
+      {
+        "name": "Evasión Aérea",
+        "text": "Después de recibir un ataque de oportunidad, puede volar 3 m."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiataque",
+        "text": "2 ataques."
+      },
+      {
+        "name": "Mordida",
+        "text": "+5, 1d6+3 perforante."
+      },
+      {
+        "name": "Escupitajo",
+        "text": "+5, 1d6+3 perforante."
+      }
+    ],
+    "reactions": [],
+    "legendary": [],
+    "id": "s2-05"
+  },
+  {
+    "name": "Abominación del Ojo",
+    "type": "enemigo",
+    "maxHp": 200,
+    "ac": 16,
+    "speed": 6,
+    "attacks": [
+      {
+        "name": "Rayo del Ojo",
+        "mod": "7",
+        "dmg": "3d8+2"
+      }
+    ],
+    "ficha": "CA 13 cuando está expuesto. Táctica: controla a los PJ desde atrás, castiga grupos con el pulso y aprovecha a sus subordinados para protegerse. Cuando queda expuesto, el grupo puede concentrar sus ataques para derrotarlo.",
+    "resist": "",
+    "stats": {
+      "fue": "",
+      "des": "",
+      "con": "",
+      "int": "",
+      "sab": "",
+      "car": ""
+    },
+    "saves": "",
+    "immune": "",
+    "vuln": "",
+    "traits": [
+      {
+        "name": "Vínculo de Sufrimiento",
+        "text": "Recibe la mitad del daño directo. Recibe el mismo daño psíquico que sus subordinados controlados, máx. 25 por ronda."
+      },
+      {
+        "name": "Ojo Expuesto",
+        "text": "Si recibe 20+ de daño por vínculo en una ronda, pierde la resistencia y su CA baja a 13 hasta el final de la siguiente ronda."
+      },
+      {
+        "name": "Regeneración",
+        "text": "Recupera 8 PG al inicio de su turno si no recibió daño desde el final de su turno anterior."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Rayo del Ojo",
+        "text": "+7 al ataque, alcance 18 m. Impacto: 3d8+2 psíquico."
+      },
+      {
+        "name": "Dominación Ocular (Rec. 5-6)",
+        "text": "TS SAB CD 15. Fallo: hechizado y controlado. Repite TS al final de cada turno. Máx. 2 PJ controlados."
+      },
+      {
+        "name": "Pulso de Pesadilla (Rec. 5-6)",
+        "text": "Radio 6 m, TS CON CD 15. Fallo: 4d6 psíquico y Derribado. Éxito: mitad de daño."
+      }
+    ],
+    "reactions": [],
+    "legendary": [
+      {
+        "name": "Orden Brutal (1/ronda)",
+        "text": "Un enemigo controlado se mueve hasta la mitad de su velocidad y realiza un ataque."
+      }
+    ],
+    "id": "s2-06"
+  },
+  {
+    "name": "Minero",
+    "type": "enemigo",
+    "maxHp": 25,
+    "ac": 12,
+    "speed": 9,
+    "attacks": [
+      {
+        "name": "Pico",
+        "mod": "3",
+        "dmg": "1d4+2"
+      }
+    ],
+    "ficha": "Iniciativa +0.",
+    "resist": "",
+    "stats": {
+      "fue": "",
+      "des": "",
+      "con": "",
+      "int": "",
+      "sab": "",
+      "car": ""
+    },
+    "saves": "",
+    "immune": "",
+    "vuln": "",
+    "traits": [],
+    "actions": [
+      {
+        "name": "Pico",
+        "text": "+3, 1d4+2."
+      },
+      {
+        "name": "Flash de linterna",
+        "text": "TS SAB 10; si no superan, cegado por un turno."
+      },
+      {
+        "name": "Empujón con el pico (Recarga 5-6)",
+        "text": "Te empujan 5 pies con el pico."
+      }
+    ],
+    "reactions": [],
+    "legendary": [],
+    "id": "s2-07"
+  },
+  {
+    "name": "Ciego",
+    "type": "enemigo",
+    "maxHp": 30,
+    "ac": 13,
+    "speed": 9,
+    "attacks": [
+      {
+        "name": "Garra",
+        "mod": "5",
+        "dmg": "1d6+2"
+      }
+    ],
+    "ficha": "Iniciativa -1. Usa Grito Desesperado al llegar a 10 de vida.",
+    "resist": "",
+    "stats": {
+      "fue": "",
+      "des": "",
+      "con": "",
+      "int": "",
+      "sab": "",
+      "car": ""
+    },
+    "saves": "",
+    "immune": "",
+    "vuln": "",
+    "traits": [],
+    "actions": [
+      {
+        "name": "Garra",
+        "text": "+5, 1d6+2."
+      },
+      {
+        "name": "Grito Desesperado",
+        "text": "TS CON 15; si no superan, reciben 1d10 de daño psíquico y quedan desorientados por un turno: -10 pies de movimiento. Lo hace al llegar a 10 de vida."
+      }
+    ],
+    "reactions": [],
+    "legendary": [],
+    "id": "s2-08"
+  },
+  {
+    "name": "Monstruo encadenado",
+    "type": "enemigo",
+    "maxHp": 95,
+    "ac": 15,
+    "speed": 9,
+    "attacks": [
+      {
+        "name": "Golpe con púas",
+        "mod": "7",
+        "dmg": "2d6+5"
+      },
+      {
+        "name": "Cadena pesada",
+        "mod": "7",
+        "dmg": "1d8+5"
+      }
+    ],
+    "ficha": "PG 95 (10d10 + 40).",
+    "resist": "",
+    "stats": {
+      "fue": 20,
+      "des": 10,
+      "con": 18,
+      "int": 6,
+      "sab": 11,
+      "car": 7
+    },
+    "saves": "FUE +7, CON +6 · Atletismo +7, Percepción +2 · PP 12",
+    "immune": "",
+    "vuln": "",
+    "traits": [],
+    "actions": [
+      {
+        "name": "Multiataque",
+        "text": "2 ataques (Golpe con púas + Cadena pesada, o 2 Cadena pesada)."
+      },
+      {
+        "name": "Golpe con púas",
+        "text": "+7 al golpe, 1,5 m. 12 (2d6+5) contundente o perforante."
+      },
+      {
+        "name": "Cadena pesada",
+        "text": "+7 al golpe, 3 m o 3/9 m. 9 (1d8+5) contundente y apresa (CD escape 15; Grande o menor)."
+      }
+    ],
+    "reactions": [
+      {
+        "name": "Tirón de cadena",
+        "text": "Si un apresado intenta alejarse, lo acerca hasta 3 m (o lo derriba si falla TS FUE CD 15)."
+      }
+    ],
+    "legendary": [],
+    "id": "s2-09"
+  },
+  {
+    "name": "Soldado pesado",
+    "type": "enemigo",
+    "maxHp": 45,
+    "ac": 16,
+    "speed": 9,
+    "attacks": [
+      {
+        "name": "Estoque",
+        "mod": "",
+        "dmg": "1d8+5"
+      }
+    ],
+    "ficha": "",
+    "resist": "",
+    "stats": {
+      "fue": "",
+      "des": "",
+      "con": "",
+      "int": "",
+      "sab": "",
+      "car": ""
+    },
+    "saves": "",
+    "immune": "",
+    "vuln": "",
+    "traits": [],
+    "actions": [
+      {
+        "name": "Estoque",
+        "text": "1d8+5."
+      },
+      {
+        "name": "Pociones de curación (3)",
+        "text": "1d6+3 cada una."
+      },
+      {
+        "name": "Embestida",
+        "text": "Corre hacia el objetivo y hace un ataque; si acierta, suma 1d8."
+      }
+    ],
+    "reactions": [],
+    "legendary": [],
+    "id": "s2-10"
+  },
+  {
+    "name": "Soldado General",
+    "type": "enemigo",
+    "maxHp": 35,
+    "ac": 14,
+    "speed": 9,
+    "attacks": [
+      {
+        "name": "Rifle",
+        "mod": "",
+        "dmg": "1d10+4"
+      }
+    ],
+    "ficha": "",
+    "resist": "",
+    "stats": {
+      "fue": "",
+      "des": "",
+      "con": "",
+      "int": "",
+      "sab": "",
+      "car": ""
+    },
+    "saves": "",
+    "immune": "",
+    "vuln": "",
+    "traits": [],
+    "actions": [
+      {
+        "name": "Rifle",
+        "text": "1d10+4."
+      },
+      {
+        "name": "Poción de precisión (1)",
+        "text": "+3 al ataque."
+      },
+      {
+        "name": "Pociones de curación (2)",
+        "text": "1d6+2 cada una."
+      },
+      {
+        "name": "Orden Imperial",
+        "text": "Como acción adicional, ordena a su subordinado que ataque."
+      }
+    ],
+    "reactions": [],
+    "legendary": [],
+    "id": "s2-11"
+  }
+]

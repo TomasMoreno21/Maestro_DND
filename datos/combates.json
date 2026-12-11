@@ -1,0 +1,188 @@
+[
+  {
+    "id": "c-Cueva: zona abierta",
+    "name": "Cueva: zona abierta",
+    "monsters": [
+      {
+        "name": "Cíclope Volador",
+        "type": "enemigo",
+        "maxHp": 45,
+        "ac": 14,
+        "speed": 9,
+        "attacks": [
+          {
+            "name": "Garra",
+            "mod": "5",
+            "dmg": "1d8+3"
+          },
+          {
+            "name": "Rayo ocular",
+            "mod": "5",
+            "dmg": "2d6+3"
+          }
+        ],
+        "ficha": "Velocidad 9 m / vuelo 12 m. Iniciativa +2.",
+        "resist": "",
+        "stats": {
+          "fue": "",
+          "des": "",
+          "con": "",
+          "int": "",
+          "sab": "",
+          "car": ""
+        },
+        "saves": "",
+        "immune": "",
+        "vuln": "",
+        "traits": [
+          {
+            "name": "Mirada Cegadora (1/combate)",
+            "text": "Criatura a 9 m, TS CON CD 13 o queda Cegada hasta el final de su próximo turno."
+          },
+          {
+            "name": "Vuelo Rasante",
+            "text": "Si vuela 6 m hacia un objetivo y acierta con Garra, puede empujarlo 3 m."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiataque",
+            "text": "2 ataques: 2 Garras o Garra + Rayo ocular."
+          },
+          {
+            "name": "Garra",
+            "text": "+5, 1d8+3 cortante."
+          },
+          {
+            "name": "Rayo ocular",
+            "text": "+5, 2d6+3 energía, 18 m."
+          }
+        ],
+        "reactions": [],
+        "legendary": []
+      }
+    ]
+  },
+  {
+    "id": "c-Cueva: túnel secreto",
+    "name": "Cueva: túnel secreto",
+    "monsters": [
+      {
+        "name": "Cíclope Volador",
+        "type": "enemigo",
+        "maxHp": 45,
+        "ac": 14,
+        "speed": 9,
+        "attacks": [
+          {
+            "name": "Garra",
+            "mod": "5",
+            "dmg": "1d8+3"
+          },
+          {
+            "name": "Rayo ocular",
+            "mod": "5",
+            "dmg": "2d6+3"
+          }
+        ],
+        "ficha": "Velocidad 9 m / vuelo 12 m. Iniciativa +2.",
+        "resist": "",
+        "stats": {
+          "fue": "",
+          "des": "",
+          "con": "",
+          "int": "",
+          "sab": "",
+          "car": ""
+        },
+        "saves": "",
+        "immune": "",
+        "vuln": "",
+        "traits": [
+          {
+            "name": "Mirada Cegadora (1/combate)",
+            "text": "Criatura a 9 m, TS CON CD 13 o queda Cegada hasta el final de su próximo turno."
+          },
+          {
+            "name": "Vuelo Rasante",
+            "text": "Si vuela 6 m hacia un objetivo y acierta con Garra, puede empujarlo 3 m."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiataque",
+            "text": "2 ataques: 2 Garras o Garra + Rayo ocular."
+          },
+          {
+            "name": "Garra",
+            "text": "+5, 1d8+3 cortante."
+          },
+          {
+            "name": "Rayo ocular",
+            "text": "+5, 2d6+3 energía, 18 m."
+          }
+        ],
+        "reactions": [],
+        "legendary": []
+      },
+      {
+        "name": "Guerrero de los Dobles",
+        "type": "enemigo",
+        "maxHp": 65,
+        "ac": 16,
+        "speed": 9,
+        "attacks": [
+          {
+            "name": "Hacha",
+            "mod": "6",
+            "dmg": "1d10+4"
+          },
+          {
+            "name": "Espada",
+            "mod": "6",
+            "dmg": "1d8+4"
+          }
+        ],
+        "ficha": "Iniciativa +3.",
+        "resist": "",
+        "stats": {
+          "fue": "",
+          "des": "",
+          "con": "",
+          "int": "",
+          "sab": "",
+          "car": ""
+        },
+        "saves": "",
+        "immune": "",
+        "vuln": "",
+        "traits": [
+          {
+            "name": "Doble (1/combate)",
+            "text": "Crea una copia con 20 PG. Desaparece al llegar a 0 PG."
+          },
+          {
+            "name": "Cambio de objetivo",
+            "text": "Cuando una criatura falla un ataque contra él mientras está junto a su copia, se mueve 3 m sin provocar ataques de oportunidad."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiataque",
+            "text": "2 ataques, uno con cada arma."
+          },
+          {
+            "name": "Hacha",
+            "text": "+6, 1d10+4 cortante."
+          },
+          {
+            "name": "Espada",
+            "text": "+6, 1d8+4 cortante."
+          }
+        ],
+        "reactions": [],
+        "legendary": []
+      }
+    ]
+  }
+]
