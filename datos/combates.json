@@ -184,5 +184,1003 @@
         "legendary": []
       }
     ]
+  },
+  {
+    "id": "722afc3e-ecdd-45a3-81be-797605e5697f",
+    "name": "Cueva 1",
+    "monsters": [
+      {
+        "name": "Cíclope Volador",
+        "type": "enemigo",
+        "maxHp": 45,
+        "initiative": 14,
+        "ac": 14,
+        "speed": 9,
+        "ficha": "Velocidad 9 m / vuelo 12 m. Iniciativa +2.",
+        "resist": "",
+        "attacks": [
+          {
+            "name": "Garra",
+            "mod": "5",
+            "dmg": "1d8+3"
+          },
+          {
+            "name": "Rayo ocular",
+            "mod": "5",
+            "dmg": "2d6+3"
+          }
+        ],
+        "stats": {
+          "fue": "",
+          "des": "",
+          "con": "",
+          "int": "",
+          "sab": "",
+          "car": ""
+        },
+        "saves": "",
+        "immune": "",
+        "vuln": "",
+        "traits": [
+          {
+            "name": "Mirada Cegadora (1/combate)",
+            "text": "Criatura a 9 m, TS CON CD 13 o queda Cegada hasta el final de su próximo turno."
+          },
+          {
+            "name": "Vuelo Rasante",
+            "text": "Si vuela 6 m hacia un objetivo y acierta con Garra, puede empujarlo 3 m."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiataque",
+            "text": "2 ataques: 2 Garras o Garra + Rayo ocular."
+          },
+          {
+            "name": "Garra",
+            "text": "+5, 1d8+3 cortante."
+          },
+          {
+            "name": "Rayo ocular",
+            "text": "+5, 2d6+3 energía, 18 m."
+          }
+        ],
+        "reactions": [],
+        "legendary": []
+      },
+      {
+        "name": "Murciélago de la Catástrofe",
+        "type": "enemigo",
+        "maxHp": 35,
+        "initiative": 10,
+        "ac": 13,
+        "speed": 3,
+        "ficha": "Velocidad 3 m / vuelo 15 m. Iniciativa +3.",
+        "resist": "",
+        "attacks": [
+          {
+            "name": "Mordida",
+            "mod": "5",
+            "dmg": "1d6+3"
+          },
+          {
+            "name": "Escupitajo",
+            "mod": "5",
+            "dmg": "1d6+3"
+          }
+        ],
+        "stats": {
+          "fue": "",
+          "des": "",
+          "con": "",
+          "int": "",
+          "sab": "",
+          "car": ""
+        },
+        "saves": "",
+        "immune": "",
+        "vuln": "",
+        "traits": [
+          {
+            "name": "Chillido (1/combate)",
+            "text": "Criaturas a 3 m, TS CON CD 13 o tienen desventaja en su próximo ataque."
+          },
+          {
+            "name": "Evasión Aérea",
+            "text": "Después de recibir un ataque de oportunidad, puede volar 3 m."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiataque",
+            "text": "2 ataques."
+          },
+          {
+            "name": "Mordida",
+            "text": "+5, 1d6+3 perforante."
+          },
+          {
+            "name": "Escupitajo",
+            "text": "+5, 1d6+3 perforante."
+          }
+        ],
+        "reactions": [],
+        "legendary": []
+      },
+      {
+        "name": "Ogro de Carne",
+        "type": "enemigo",
+        "maxHp": 90,
+        "initiative": 9,
+        "ac": 18,
+        "speed": 9,
+        "ficha": "Iniciativa -1.",
+        "resist": "",
+        "attacks": [
+          {
+            "name": "Golpe",
+            "mod": "6",
+            "dmg": "2d8+4"
+          },
+          {
+            "name": "Embestida",
+            "mod": "6",
+            "dmg": "2d6+4"
+          }
+        ],
+        "stats": {
+          "fue": "",
+          "des": "",
+          "con": "",
+          "int": "",
+          "sab": "",
+          "car": ""
+        },
+        "saves": "",
+        "immune": "",
+        "vuln": "",
+        "traits": [
+          {
+            "name": "Carne Recosida",
+            "text": "Al bajar a 40 PG o menos, recupera 10 PG (1 vez)."
+          },
+          {
+            "name": "Lento",
+            "text": "Desventaja para evitar ser derribado."
+          },
+          {
+            "name": "Absorción (Recarga 5-6)",
+            "text": "Absorbe en su carne la mitad del daño."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiataque",
+            "text": "1 ataque de Golpe."
+          },
+          {
+            "name": "Golpe",
+            "text": "+6, 2d8+4 contundente."
+          },
+          {
+            "name": "Embestida",
+            "text": "+6, 2d6+4 contundente; empuja 3 m."
+          }
+        ],
+        "reactions": [],
+        "legendary": []
+      },
+      {
+        "name": "Guerrero de los Dobles",
+        "type": "enemigo",
+        "maxHp": 65,
+        "initiative": 20,
+        "ac": 16,
+        "speed": 9,
+        "ficha": "Iniciativa +3.",
+        "resist": "",
+        "attacks": [
+          {
+            "name": "Hacha",
+            "mod": "6",
+            "dmg": "1d10+4"
+          },
+          {
+            "name": "Espada",
+            "mod": "6",
+            "dmg": "1d8+4"
+          }
+        ],
+        "stats": {
+          "fue": "",
+          "des": "",
+          "con": "",
+          "int": "",
+          "sab": "",
+          "car": ""
+        },
+        "saves": "",
+        "immune": "",
+        "vuln": "",
+        "traits": [
+          {
+            "name": "Doble (1/combate)",
+            "text": "Crea una copia con 20 PG. Desaparece al llegar a 0 PG."
+          },
+          {
+            "name": "Cambio de objetivo",
+            "text": "Cuando una criatura falla un ataque contra él mientras está junto a su copia, se mueve 3 m sin provocar ataques de oportunidad."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiataque",
+            "text": "2 ataques, uno con cada arma."
+          },
+          {
+            "name": "Hacha",
+            "text": "+6, 1d10+4 cortante."
+          },
+          {
+            "name": "Espada",
+            "text": "+6, 1d8+4 cortante."
+          }
+        ],
+        "reactions": [],
+        "legendary": []
+      }
+    ]
+  },
+  {
+    "id": "b28822c7-1608-44f4-bbd4-67cf9f3403ed",
+    "name": "Cueva Minera",
+    "monsters": [
+      {
+        "name": "Ciego",
+        "type": "enemigo",
+        "maxHp": 30,
+        "initiative": 3,
+        "ac": 13,
+        "speed": 9,
+        "ficha": "Iniciativa -1. Usa Grito Desesperado al llegar a 10 de vida.",
+        "resist": "",
+        "attacks": [
+          {
+            "name": "Garra",
+            "mod": "5",
+            "dmg": "1d6+2"
+          }
+        ],
+        "stats": {
+          "fue": "",
+          "des": "",
+          "con": "",
+          "int": "",
+          "sab": "",
+          "car": ""
+        },
+        "saves": "",
+        "immune": "",
+        "vuln": "",
+        "traits": [],
+        "actions": [
+          {
+            "name": "Garra",
+            "text": "+5, 1d6+2."
+          },
+          {
+            "name": "Grito Desesperado",
+            "text": "TS CON 15; si no superan, reciben 1d10 de daño psíquico y quedan desorientados por un turno: -10 pies de movimiento. Lo hace al llegar a 10 de vida."
+          }
+        ],
+        "reactions": [],
+        "legendary": []
+      },
+      {
+        "name": "Ciego 2",
+        "type": "enemigo",
+        "maxHp": 30,
+        "initiative": 3,
+        "ac": 13,
+        "speed": 9,
+        "ficha": "Iniciativa -1. Usa Grito Desesperado al llegar a 10 de vida.",
+        "resist": "",
+        "attacks": [
+          {
+            "name": "Garra",
+            "mod": "5",
+            "dmg": "1d6+2"
+          }
+        ],
+        "stats": {
+          "fue": "",
+          "des": "",
+          "con": "",
+          "int": "",
+          "sab": "",
+          "car": ""
+        },
+        "saves": "",
+        "immune": "",
+        "vuln": "",
+        "traits": [],
+        "actions": [
+          {
+            "name": "Garra",
+            "text": "+5, 1d6+2."
+          },
+          {
+            "name": "Grito Desesperado",
+            "text": "TS CON 15; si no superan, reciben 1d10 de daño psíquico y quedan desorientados por un turno: -10 pies de movimiento. Lo hace al llegar a 10 de vida."
+          }
+        ],
+        "reactions": [],
+        "legendary": []
+      },
+      {
+        "name": "Minero 2",
+        "type": "enemigo",
+        "maxHp": 25,
+        "initiative": 5,
+        "ac": 12,
+        "speed": 9,
+        "ficha": "Iniciativa +0.",
+        "resist": "",
+        "attacks": [
+          {
+            "name": "Pico",
+            "mod": "3",
+            "dmg": "1d4+2"
+          }
+        ],
+        "stats": {
+          "fue": "",
+          "des": "",
+          "con": "",
+          "int": "",
+          "sab": "",
+          "car": ""
+        },
+        "saves": "",
+        "immune": "",
+        "vuln": "",
+        "traits": [],
+        "actions": [
+          {
+            "name": "Pico",
+            "text": "+3, 1d4+2."
+          },
+          {
+            "name": "Flash de linterna",
+            "text": "TS SAB 10; si no superan, cegado por un turno."
+          },
+          {
+            "name": "Empujón con el pico (Recarga 5-6)",
+            "text": "Te empujan 5 pies con el pico."
+          }
+        ],
+        "reactions": [],
+        "legendary": []
+      },
+      {
+        "name": "Minero 3",
+        "type": "enemigo",
+        "maxHp": 25,
+        "initiative": 20,
+        "ac": 12,
+        "speed": 9,
+        "ficha": "Iniciativa +0.",
+        "resist": "",
+        "attacks": [
+          {
+            "name": "Pico",
+            "mod": "3",
+            "dmg": "1d4+2"
+          }
+        ],
+        "stats": {
+          "fue": "",
+          "des": "",
+          "con": "",
+          "int": "",
+          "sab": "",
+          "car": ""
+        },
+        "saves": "",
+        "immune": "",
+        "vuln": "",
+        "traits": [],
+        "actions": [
+          {
+            "name": "Pico",
+            "text": "+3, 1d4+2."
+          },
+          {
+            "name": "Flash de linterna",
+            "text": "TS SAB 10; si no superan, cegado por un turno."
+          },
+          {
+            "name": "Empujón con el pico (Recarga 5-6)",
+            "text": "Te empujan 5 pies con el pico."
+          }
+        ],
+        "reactions": [],
+        "legendary": []
+      },
+      {
+        "name": "Minero 4",
+        "type": "enemigo",
+        "maxHp": 25,
+        "initiative": 15,
+        "ac": 12,
+        "speed": 9,
+        "ficha": "Iniciativa +0.",
+        "resist": "",
+        "attacks": [
+          {
+            "name": "Pico",
+            "mod": "3",
+            "dmg": "1d4+2"
+          }
+        ],
+        "stats": {
+          "fue": "",
+          "des": "",
+          "con": "",
+          "int": "",
+          "sab": "",
+          "car": ""
+        },
+        "saves": "",
+        "immune": "",
+        "vuln": "",
+        "traits": [],
+        "actions": [
+          {
+            "name": "Pico",
+            "text": "+3, 1d4+2."
+          },
+          {
+            "name": "Flash de linterna",
+            "text": "TS SAB 10; si no superan, cegado por un turno."
+          },
+          {
+            "name": "Empujón con el pico (Recarga 5-6)",
+            "text": "Te empujan 5 pies con el pico."
+          }
+        ],
+        "reactions": [],
+        "legendary": []
+      },
+      {
+        "name": "Minero 5",
+        "type": "enemigo",
+        "maxHp": 25,
+        "initiative": 12,
+        "ac": 12,
+        "speed": 9,
+        "ficha": "Iniciativa +0.",
+        "resist": "",
+        "attacks": [
+          {
+            "name": "Pico",
+            "mod": "3",
+            "dmg": "1d4+2"
+          }
+        ],
+        "stats": {
+          "fue": "",
+          "des": "",
+          "con": "",
+          "int": "",
+          "sab": "",
+          "car": ""
+        },
+        "saves": "",
+        "immune": "",
+        "vuln": "",
+        "traits": [],
+        "actions": [
+          {
+            "name": "Pico",
+            "text": "+3, 1d4+2."
+          },
+          {
+            "name": "Flash de linterna",
+            "text": "TS SAB 10; si no superan, cegado por un turno."
+          },
+          {
+            "name": "Empujón con el pico (Recarga 5-6)",
+            "text": "Te empujan 5 pies con el pico."
+          }
+        ],
+        "reactions": [],
+        "legendary": []
+      },
+      {
+        "name": "Soldado General",
+        "type": "enemigo",
+        "maxHp": 35,
+        "initiative": 16,
+        "ac": 14,
+        "speed": 9,
+        "ficha": "",
+        "resist": "",
+        "attacks": [
+          {
+            "name": "Rifle",
+            "mod": "",
+            "dmg": "1d10+4"
+          }
+        ],
+        "stats": {
+          "fue": "",
+          "des": "",
+          "con": "",
+          "int": "",
+          "sab": "",
+          "car": ""
+        },
+        "saves": "",
+        "immune": "",
+        "vuln": "",
+        "traits": [],
+        "actions": [
+          {
+            "name": "Rifle",
+            "text": "1d10+4."
+          },
+          {
+            "name": "Poción de precisión (1)",
+            "text": "+3 al ataque."
+          },
+          {
+            "name": "Pociones de curación (2)",
+            "text": "1d6+2 cada una."
+          },
+          {
+            "name": "Orden Imperial",
+            "text": "Como acción adicional, ordena a su subordinado que ataque."
+          }
+        ],
+        "reactions": [],
+        "legendary": []
+      },
+      {
+        "name": "Murciélago de la Catástrofe",
+        "type": "enemigo",
+        "maxHp": 35,
+        "initiative": 16,
+        "ac": 13,
+        "speed": 3,
+        "ficha": "Velocidad 3 m / vuelo 15 m. Iniciativa +3.",
+        "resist": "",
+        "attacks": [
+          {
+            "name": "Mordida",
+            "mod": "5",
+            "dmg": "1d6+3"
+          },
+          {
+            "name": "Escupitajo",
+            "mod": "5",
+            "dmg": "1d6+3"
+          }
+        ],
+        "stats": {
+          "fue": "",
+          "des": "",
+          "con": "",
+          "int": "",
+          "sab": "",
+          "car": ""
+        },
+        "saves": "",
+        "immune": "",
+        "vuln": "",
+        "traits": [
+          {
+            "name": "Chillido (1/combate)",
+            "text": "Criaturas a 3 m, TS CON CD 13 o tienen desventaja en su próximo ataque."
+          },
+          {
+            "name": "Evasión Aérea",
+            "text": "Después de recibir un ataque de oportunidad, puede volar 3 m."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiataque",
+            "text": "2 ataques."
+          },
+          {
+            "name": "Mordida",
+            "text": "+5, 1d6+3 perforante."
+          },
+          {
+            "name": "Escupitajo",
+            "text": "+5, 1d6+3 perforante."
+          }
+        ],
+        "reactions": [],
+        "legendary": []
+      }
+    ]
+  },
+  {
+    "id": "e8a82f04-36c5-447b-a380-70aae03a246e",
+    "name": "Cueva final",
+    "monsters": [
+      {
+        "name": "Ciego",
+        "type": "enemigo",
+        "maxHp": 30,
+        "initiative": 3,
+        "ac": 13,
+        "speed": 9,
+        "ficha": "Iniciativa -1. Usa Grito Desesperado al llegar a 10 de vida.",
+        "resist": "",
+        "attacks": [
+          {
+            "name": "Garra",
+            "mod": "5",
+            "dmg": "1d6+2"
+          }
+        ],
+        "stats": {
+          "fue": "",
+          "des": "",
+          "con": "",
+          "int": "",
+          "sab": "",
+          "car": ""
+        },
+        "saves": "",
+        "immune": "",
+        "vuln": "",
+        "traits": [],
+        "actions": [
+          {
+            "name": "Garra",
+            "text": "+5, 1d6+2."
+          },
+          {
+            "name": "Grito Desesperado",
+            "text": "TS CON 15; si no superan, reciben 1d10 de daño psíquico y quedan desorientados por un turno: -10 pies de movimiento. Lo hace al llegar a 10 de vida."
+          }
+        ],
+        "reactions": [],
+        "legendary": []
+      },
+      {
+        "name": "Ciego 2",
+        "type": "enemigo",
+        "maxHp": 30,
+        "initiative": 3,
+        "ac": 13,
+        "speed": 9,
+        "ficha": "Iniciativa -1. Usa Grito Desesperado al llegar a 10 de vida.",
+        "resist": "",
+        "attacks": [
+          {
+            "name": "Garra",
+            "mod": "5",
+            "dmg": "1d6+2"
+          }
+        ],
+        "stats": {
+          "fue": "",
+          "des": "",
+          "con": "",
+          "int": "",
+          "sab": "",
+          "car": ""
+        },
+        "saves": "",
+        "immune": "",
+        "vuln": "",
+        "traits": [],
+        "actions": [
+          {
+            "name": "Garra",
+            "text": "+5, 1d6+2."
+          },
+          {
+            "name": "Grito Desesperado",
+            "text": "TS CON 15; si no superan, reciben 1d10 de daño psíquico y quedan desorientados por un turno: -10 pies de movimiento. Lo hace al llegar a 10 de vida."
+          }
+        ],
+        "reactions": [],
+        "legendary": []
+      },
+      {
+        "name": "Minero 2",
+        "type": "enemigo",
+        "maxHp": 25,
+        "initiative": 5,
+        "ac": 12,
+        "speed": 9,
+        "ficha": "Iniciativa +0.",
+        "resist": "",
+        "attacks": [
+          {
+            "name": "Pico",
+            "mod": "3",
+            "dmg": "1d4+2"
+          }
+        ],
+        "stats": {
+          "fue": "",
+          "des": "",
+          "con": "",
+          "int": "",
+          "sab": "",
+          "car": ""
+        },
+        "saves": "",
+        "immune": "",
+        "vuln": "",
+        "traits": [],
+        "actions": [
+          {
+            "name": "Pico",
+            "text": "+3, 1d4+2."
+          },
+          {
+            "name": "Flash de linterna",
+            "text": "TS SAB 10; si no superan, cegado por un turno."
+          },
+          {
+            "name": "Empujón con el pico (Recarga 5-6)",
+            "text": "Te empujan 5 pies con el pico."
+          }
+        ],
+        "reactions": [],
+        "legendary": []
+      },
+      {
+        "name": "Minero 3",
+        "type": "enemigo",
+        "maxHp": 25,
+        "initiative": 20,
+        "ac": 12,
+        "speed": 9,
+        "ficha": "Iniciativa +0.",
+        "resist": "",
+        "attacks": [
+          {
+            "name": "Pico",
+            "mod": "3",
+            "dmg": "1d4+2"
+          }
+        ],
+        "stats": {
+          "fue": "",
+          "des": "",
+          "con": "",
+          "int": "",
+          "sab": "",
+          "car": ""
+        },
+        "saves": "",
+        "immune": "",
+        "vuln": "",
+        "traits": [],
+        "actions": [
+          {
+            "name": "Pico",
+            "text": "+3, 1d4+2."
+          },
+          {
+            "name": "Flash de linterna",
+            "text": "TS SAB 10; si no superan, cegado por un turno."
+          },
+          {
+            "name": "Empujón con el pico (Recarga 5-6)",
+            "text": "Te empujan 5 pies con el pico."
+          }
+        ],
+        "reactions": [],
+        "legendary": []
+      },
+      {
+        "name": "Minero 4",
+        "type": "enemigo",
+        "maxHp": 25,
+        "initiative": 15,
+        "ac": 12,
+        "speed": 9,
+        "ficha": "Iniciativa +0.",
+        "resist": "",
+        "attacks": [
+          {
+            "name": "Pico",
+            "mod": "3",
+            "dmg": "1d4+2"
+          }
+        ],
+        "stats": {
+          "fue": "",
+          "des": "",
+          "con": "",
+          "int": "",
+          "sab": "",
+          "car": ""
+        },
+        "saves": "",
+        "immune": "",
+        "vuln": "",
+        "traits": [],
+        "actions": [
+          {
+            "name": "Pico",
+            "text": "+3, 1d4+2."
+          },
+          {
+            "name": "Flash de linterna",
+            "text": "TS SAB 10; si no superan, cegado por un turno."
+          },
+          {
+            "name": "Empujón con el pico (Recarga 5-6)",
+            "text": "Te empujan 5 pies con el pico."
+          }
+        ],
+        "reactions": [],
+        "legendary": []
+      },
+      {
+        "name": "Minero 5",
+        "type": "enemigo",
+        "maxHp": 25,
+        "initiative": 12,
+        "ac": 12,
+        "speed": 9,
+        "ficha": "Iniciativa +0.",
+        "resist": "",
+        "attacks": [
+          {
+            "name": "Pico",
+            "mod": "3",
+            "dmg": "1d4+2"
+          }
+        ],
+        "stats": {
+          "fue": "",
+          "des": "",
+          "con": "",
+          "int": "",
+          "sab": "",
+          "car": ""
+        },
+        "saves": "",
+        "immune": "",
+        "vuln": "",
+        "traits": [],
+        "actions": [
+          {
+            "name": "Pico",
+            "text": "+3, 1d4+2."
+          },
+          {
+            "name": "Flash de linterna",
+            "text": "TS SAB 10; si no superan, cegado por un turno."
+          },
+          {
+            "name": "Empujón con el pico (Recarga 5-6)",
+            "text": "Te empujan 5 pies con el pico."
+          }
+        ],
+        "reactions": [],
+        "legendary": []
+      },
+      {
+        "name": "Soldado General",
+        "type": "enemigo",
+        "maxHp": 35,
+        "initiative": 16,
+        "ac": 14,
+        "speed": 9,
+        "ficha": "",
+        "resist": "",
+        "attacks": [
+          {
+            "name": "Rifle",
+            "mod": "",
+            "dmg": "1d10+4"
+          }
+        ],
+        "stats": {
+          "fue": "",
+          "des": "",
+          "con": "",
+          "int": "",
+          "sab": "",
+          "car": ""
+        },
+        "saves": "",
+        "immune": "",
+        "vuln": "",
+        "traits": [],
+        "actions": [
+          {
+            "name": "Rifle",
+            "text": "1d10+4."
+          },
+          {
+            "name": "Poción de precisión (1)",
+            "text": "+3 al ataque."
+          },
+          {
+            "name": "Pociones de curación (2)",
+            "text": "1d6+2 cada una."
+          },
+          {
+            "name": "Orden Imperial",
+            "text": "Como acción adicional, ordena a su subordinado que ataque."
+          }
+        ],
+        "reactions": [],
+        "legendary": []
+      },
+      {
+        "name": "Murciélago de la Catástrofe",
+        "type": "enemigo",
+        "maxHp": 35,
+        "initiative": 16,
+        "ac": 13,
+        "speed": 3,
+        "ficha": "Velocidad 3 m / vuelo 15 m. Iniciativa +3.",
+        "resist": "",
+        "attacks": [
+          {
+            "name": "Mordida",
+            "mod": "5",
+            "dmg": "1d6+3"
+          },
+          {
+            "name": "Escupitajo",
+            "mod": "5",
+            "dmg": "1d6+3"
+          }
+        ],
+        "stats": {
+          "fue": "",
+          "des": "",
+          "con": "",
+          "int": "",
+          "sab": "",
+          "car": ""
+        },
+        "saves": "",
+        "immune": "",
+        "vuln": "",
+        "traits": [
+          {
+            "name": "Chillido (1/combate)",
+            "text": "Criaturas a 3 m, TS CON CD 13 o tienen desventaja en su próximo ataque."
+          },
+          {
+            "name": "Evasión Aérea",
+            "text": "Después de recibir un ataque de oportunidad, puede volar 3 m."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiataque",
+            "text": "2 ataques."
+          },
+          {
+            "name": "Mordida",
+            "text": "+5, 1d6+3 perforante."
+          },
+          {
+            "name": "Escupitajo",
+            "text": "+5, 1d6+3 perforante."
+          }
+        ],
+        "reactions": [],
+        "legendary": []
+      }
+    ]
   }
 ]
