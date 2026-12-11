@@ -49,13 +49,6 @@ function saveLibrary() {
   localStorage.setItem(LIB_KEY, JSON.stringify(library));
 }
 
-function statChips(c) {
-  const parts = [];
-  if (c.ac) parts.push(`<span class="stat-chip" title="Clase de Armadura — tocá para editar">🛡 <b class="editable" data-field="ac">${c.ac}</b></span>`);
-  if (c.speed) parts.push(`<span class="stat-chip" title="Velocidad — tocá para editar">🏃 <b class="editable" data-field="speed">${c.speed}</b></span>`);
-  return parts.join('');
-}
-
 function atkModText(mod) {
   if (mod === '' || mod === undefined || mod === null) return '';
   const n = Number(mod);
@@ -67,18 +60,6 @@ function atkChips(c) {
   if (!c.attacks || !c.attacks.length) return '';
   return `
     <div class="atk-row">
-      ${c.attacks.map((a) => `
-        <button class="atk-chip" data-act="ficha" title="Ataque: ${escapeAttr(a.name || 'Ataque')} ${atkModText(a.mod)} · ${escapeAttr(a.dmg || '—')} — tocá para editar">
-          ⚔ ${escapeHtml(a.name || 'Ataque')} ${atkModText(a.mod)} · ${escapeHtml(a.dmg || '—')}
-        </button>
-      `).join('')}
-    </div>`;
-}
-
-function atkChipsCenter(c) {
-  if (!c.attacks || !c.attacks.length) return '';
-  return `
-    <div class="atk-row center">
       ${c.attacks.map((a) => `
         <button class="atk-chip" data-act="ficha" title="Ataque: ${escapeAttr(a.name || 'Ataque')} ${atkModText(a.mod)} · ${escapeAttr(a.dmg || '—')} — tocá para editar">
           ⚔ ${escapeHtml(a.name || 'Ataque')} ${atkModText(a.mod)} · ${escapeHtml(a.dmg || '—')}
@@ -504,7 +485,7 @@ function renderCombatList(order, doFlip) {
   const viewedId = (viewedCombatant() || {}).id;
   order.forEach((c) => {
     const hpWidth = Math.max(0, Math.min(100, (c.hp / c.maxHp) * 100));
-    const barColor = c.hp <= 0 ? '#dc2626' : c.type === 'jugador' ? '#3b82f6' : '#f59e0b';
+    const conds = sortedConds(c);
     const el = document.createElement('div');
     el.className = 'init-row type-row-' + c.type
       + (c.id === state.currentTurnId ? ' turn' : '')
@@ -516,11 +497,10 @@ function renderCombatList(order, doFlip) {
       <div class="ir-main">
         <div class="ir-top">
           <span class="ir-name">${escapeHtml(c.name)}</span>
-          ${c.ac ? `<span class="ir-ac" title="Clase de armadura">🛡 ${c.ac}</span>` : ''}
-          <span class="ir-hp">${c.hp}${c.temp > 0 ? ' <small>+' + c.temp + '</small>' : ''} / ${c.maxHp}</span>
+          <span class="ir-hp">${c.hp}<small>/${c.maxHp}</small>${c.temp > 0 ? `<i>+${c.temp}</i>` : ''}</span>
         </div>
-        <div class="hp-bar small"><div class="hp-fill" style="width:${hpWidth}%; background:${barColor};"></div></div>
-        ${c.conditions.length ? `<div class="ir-conds">${sortedConds(c).map((cond) => `<span>${escapeHtml(cond)}</span>`).join('')}</div>` : ''}
+        <div class="hp-bar small"><div class="hp-fill" style="width:${hpWidth}%; background:${hpColor(c)};"></div></div>
+        ${conds.length ? `<div class="ir-conds">${conds.slice(0, 2).map((cond) => `<span>${escapeHtml(cond)}</span>`).join('')}${conds.length > 2 ? `<span>+${conds.length - 2}</span>` : ''}</div>` : ''}
       </div>
     `;
     combatListEl.appendChild(el);
@@ -551,58 +531,64 @@ combatListEl.addEventListener('click', (e) => {
   render();
 });
 
+let detailTab = 'hab';
+
+function hpColor(c) {
+  const p = c.hp / c.maxHp;
+  return c.hp <= 0 ? '#6b7280' : p > 0.6 ? '#3ed598' : p > 0.3 ? '#fbbf24' : '#f26b6b';
+}
+
 function renderFocusCard(c) {
   const st = statusOf(c);
   const hpWidth = Math.max(0, Math.min(100, (c.hp / c.maxHp) * 100));
-  const barColor = c.hp <= 0 ? '#dc2626' : c.type === 'jugador' ? '#3b82f6' : '#f59e0b';
+  const isTurn = c.id === state.currentTurnId;
+  const turnC = getCombatant(state.currentTurnId);
+  const tile = (label, field, val, extra = '') =>
+    `<div class="tile${extra}"><span class="tile-label">${label}</span><b class="tile-val editable" data-field="${field}" title="Tocá para editar">${val}</b></div>`;
   focusSectionEl.innerHTML = `
     <div class="focus-grid">
       <article class="focus-card" data-id="${c.id}">
-        <header class="focus-head">
-          <span class="badge ${'type-' + c.type}">${c.type === 'jugador' ? 'Jugador' : 'Enemigo'}</span>
-          <h2 class="editable" data-field="name" title="Tocá para editar">${escapeHtml(c.name)}</h2>
-          ${c.id === state.currentTurnId ? '<span class="turn-chip">▶ Turno</span>' : ''}
-          <span class="badge status ${'status-' + st.cls}">${st.label}</span>
-          <span class="focus-actions">
-            <button class="btn mini custom" data-act="edit" title="Cambiar nombre o vida máxima">Editar</button>
-            <button class="btn mini custom danger" data-act="remove" title="Quitar del combate">✕</button>
-          </span>
+        <header class="fc-head">
+          <div class="fc-title">
+            <h2 class="editable" data-field="name" title="Tocá para editar">${escapeHtml(c.name)}</h2>
+            <div class="fc-badges">
+              <span class="badge type-${c.type}">${c.type === 'jugador' ? 'Jugador' : 'Enemigo'}</span>
+              <span class="badge status status-${st.cls}">${st.label}</span>
+              ${isTurn ? '<span class="turn-chip">▶ Su turno</span>' : ''}
+            </div>
+          </div>
+          <div class="fc-tools">
+            <button class="icon-btn" data-act="edit" title="Cambiar nombre o vida máxima">✎</button>
+            <button class="icon-btn danger" data-act="remove" title="Quitar del combate">✕</button>
+          </div>
         </header>
-        ${c.id !== state.currentTurnId ? `<div class="viewing-note">Viendo a ${escapeHtml(c.name)}${getCombatant(state.currentTurnId) ? ` · <button class="btn mini" data-act="back-to-turn">Volver al turno de ${escapeHtml(getCombatant(state.currentTurnId).name)}</button>` : ''}</div>` : ''}
-        <div class="focus-meta">
-          <span class="init editable" data-field="initiative" title="Tocá para editar">🎲 ${c.initiative}</span>
-          <span class="temp-tag big${c.temp > 0 ? ' on' : ''} editable" data-field="temp" title="PG temporales — tocá para editar">⬡ <span>${c.temp}</span></span>
+        ${!isTurn && turnC ? `<div class="viewing-note">Viendo a ${escapeHtml(c.name)} <button class="btn mini" data-act="back-to-turn">Volver al turno de ${escapeHtml(turnC.name)}</button></div>` : ''}
+        <div class="tiles">
+          ${tile('CA', 'ac', c.ac || '—')}
+          ${tile('Velocidad', 'speed', c.speed || '—')}
+          ${tile('Iniciativa', 'initiative', c.initiative)}
+          ${tile('PG temp.', 'temp', c.temp, c.temp > 0 ? ' temp on' : ' temp')}
         </div>
-        ${statChips(c) ? `<div class="stat-row center">${statChips(c)}</div>` : ''}
-        ${atkChipsCenter(c)}
-        <div class="cond-row center">
+        <div class="hp-block">
+          <div class="hp-edit" title="Tocá los números para editarlos">
+            <span class="cur editable" data-field="hp">${c.hp}</span>
+            <span class="sep">/</span>
+            <span class="max editable" data-field="maxhp" title="Vida máxima">${c.maxHp}</span>
+          </div>
+          <div class="hp-bar huge"><div class="hp-fill" style="width:${hpWidth}%; background:${hpColor(c)};"></div></div>
+          <div class="amount-row">
+            <input type="number" class="amount-box" placeholder="Cantidad" min="1" step="1" aria-label="Cantidad de daño o cura" title="Enter = daño · Mayús + Enter = cura · tecla D para enfocar">
+            <button class="btn dmg-btn" data-act="apply-damage" title="Aplicar daño (Enter)">− Daño</button>
+            <button class="btn heal-btn" data-act="apply-heal" title="Aplicar cura (Mayús + Enter)">+ Cura</button>
+          </div>
+        </div>
+        <div class="cond-row">
           ${sortedConds(c).map((cond) => `
             <button class="cond-chip" data-act="cond-remove" data-cond="${escapeAttr(cond)}" title="Quitar condición">${escapeHtml(cond)} ✕</button>
           `).join('')}
-          <button class="btn mini cond-add${c.conditions.length ? ' has-cond' : ''}" data-act="conditions" title="Añadir/editar condiciones">🏷️ Condiciones</button>
+          <button class="btn mini cond-add${c.conditions.length ? ' has-cond' : ''}" data-act="conditions" title="Añadir o editar condiciones">＋ Condición</button>
         </div>
-        <div class="focus-hp">
-          <div class="hp-bar huge">
-            <div class="hp-fill" style="width:${hpWidth}%; background:${barColor};"></div>
-          </div>
-          <div class="focus-nums hp-edit" title="Tocá los números para editarlos">
-            <span class="cur editable" data-field="hp">${c.hp}</span>
-            <span class="sep">/</span>
-            <span class="max editable" data-field="maxhp" title="Tocá para cambiar la vida máxima">${c.maxHp}</span>
-          </div>
-        </div>
-        <div class="focus-controls">
-          <div class="amount-field">
-            <span class="amount-ico dmg">🩸</span>
-            <input type="number" class="amount-box dmg" placeholder="Daño" min="1" step="1" aria-label="Daño recibido">
-            <button class="btn mini apply-btn dmg" data-act="apply-damage" title="Aplicar daño">−</button>
-          </div>
-          <div class="amount-field">
-            <span class="amount-ico heal">💚</span>
-            <input type="number" class="amount-box heal" placeholder="Cura" min="1" step="1" aria-label="Cura">
-            <button class="btn mini apply-btn heal" data-act="apply-heal" title="Aplicar cura">+</button>
-          </div>
-        </div>
+        ${!c.actions.length ? atkChips(c) : ''}
       </article>
       <div class="focus-ficha" id="focus-ficha"></div>
     </div>`;
@@ -613,36 +599,45 @@ function renderFocusFicha(c) {
   const panel = document.getElementById('focus-ficha');
   if (!panel) return;
   panel.dataset.id = c.id;
-  panel.innerHTML = `
-    <div class="focus-ficha-head">
-      <span class="fw-title">📜 Ficha y acciones</span>
-      <button class="btn mini custom" data-win-act="editMonster">🧬 Editar monstruo</button>
-    </div>
-    <div class="focus-ficha-body">
-      <div class="fw-block">${statBlockHtml(c, escapeHtml)}</div>
+  const tabBtn = (id, label) =>
+    `<button class="seg-btn${detailTab === id ? ' active' : ''}" data-win-act="tab" data-tab="${id}">${label}</button>`;
+  let body;
+  if (detailTab === 'notas') {
+    body = `
       <div class="fw-text-panel">
-        <div class="fw-content">${escapeHtml(c.ficha) || 'Sin notas. Tocá "✏️ Editar notas" para escribirlas.'}</div>
+        <div class="fw-content">${escapeHtml(c.ficha) || 'Sin notas todavía.'}</div>
         <textarea class="fw-edit" rows="6" hidden aria-label="Editar notas"></textarea>
       </div>
       <div class="fw-actions">
         <button class="btn mini custom" data-win-act="edit">✏️ Editar notas</button>
         <button class="btn mini custom" data-win-act="save" hidden>Guardar</button>
         <button class="btn mini custom danger" data-win-act="cancel" hidden>Cancelar</button>
+      </div>`;
+  } else if (detailTab === 'aj') {
+    body = `
+      <div class="fw-stats">
+        <label class="fw-stat"><span>🛡 CA</span><input type="number" data-fw="ac" value="${c.ac || ''}" min="0" max="99"></label>
+        <label class="fw-stat"><span>🏃 Velocidad</span><input type="number" data-fw="speed" value="${c.speed || ''}" min="0"></label>
+        <label class="fw-stat wide"><span>Resistencias / debilidades</span><input type="text" data-fw="resist" value="${escapeAttr(c.resist)}" placeholder="Ej: resistencia a fuego"></label>
       </div>
-      <details class="fw-quick">
-        <summary>Ajustes rápidos: CA, velocidad, resistencias y ataques</summary>
-        <div class="fw-stats">
-          <label class="fw-stat"><span>🛡 CA</span><input type="number" data-fw="ac" value="${c.ac || ''}" min="0" max="99"></label>
-          <label class="fw-stat"><span>🏃 Vel</span><input type="number" data-fw="speed" value="${c.speed || ''}" min="0"></label>
-          <label class="fw-stat wide"><span>🛡 Resistencias / Debilidades</span><input type="text" data-fw="resist" value="${escapeAttr(c.resist)}" placeholder="Ej: Resistencia a fuego, vulnerable a radiante"></label>
-        </div>
-        <div class="fw-atks" data-atks></div>
-      </details>
+      <div class="fw-atks" data-atks></div>
+      ${c.type === 'enemigo' ? '<div class="fw-actions"><button class="btn mini custom" data-win-act="saveLib">💾 Guardar en biblioteca</button></div>' : ''}`;
+  } else {
+    body = statBlockHtml(c, escapeHtml)
+      || '<div class="empty-state small">Sin habilidades cargadas.<br>Usá 🧬 para describir rasgos y acciones.</div>';
+  }
+  panel.innerHTML = `
+    <div class="ficha-head">
+      <div class="seg">${tabBtn('hab', 'Habilidades')}${tabBtn('notas', 'Notas')}${tabBtn('aj', 'Ajustes')}</div>
+      <button class="icon-btn" data-win-act="editMonster" title="Editar monstruo completo">🧬</button>
     </div>
+    <div class="ficha-body${detailTab === 'hab' ? ' fw-block' : ''}">${body}</div>
   `;
-  renderFichaAttacks(panel, c);
-  bindFichaStats(panel);
-  bindFichaAttacks(panel);
+  if (detailTab === 'aj') {
+    renderFichaAttacks(panel, c);
+    bindFichaStats(panel);
+    bindFichaAttacks(panel);
+  }
 }
 
 function renderPartyList(players) {
@@ -714,7 +709,7 @@ function onPageClick(e) {
   }
 
   if (act === 'apply-damage' || act === 'apply-heal') {
-    const input = card.querySelector(act === 'apply-damage' ? '.amount-box.dmg' : '.amount-box.heal');
+    const input = card.querySelector('.amount-box');
     const amount = Math.max(1, toInt(input.value) || 1);
     if (act === 'apply-damage') damage(c.id, amount);
     else heal(c.id, amount);
@@ -753,15 +748,14 @@ document.addEventListener('keydown', (e) => {
     return;
   }
   if (e.key !== 'Enter') return;
-  const input = e.target.classList && e.target.classList.contains('amount-box');
-  if (!input) return;
+  if (!(e.target.classList && e.target.classList.contains('amount-box'))) return;
   e.preventDefault();
   const card = e.target.closest('article[data-id]');
   const c = card ? getCombatant(card.dataset.id) : null;
   if (!c) return;
   const amount = Math.max(1, toInt(e.target.value) || 1);
-  if (e.target.classList.contains('dmg')) damage(c.id, amount);
-  else heal(c.id, amount);
+  if (e.shiftKey) heal(c.id, amount);
+  else damage(c.id, amount);
 });
 
 function clampNum(v, min, max) {
@@ -1016,6 +1010,11 @@ document.getElementById('focus-section').addEventListener('click', (e) => {
   const act = btn.dataset.winAct;
   if (act === 'editMonster') {
     openMonsterEditor(c, onCombatantMonsterSaved);
+  } else if (act === 'tab') {
+    detailTab = btn.dataset.tab;
+    render();
+  } else if (act === 'saveLib') {
+    saveToLibrary(c);
   } else if (act === 'edit') {
     enterFichaEdit(panel, c);
   } else if (act === 'save') {
@@ -1223,6 +1222,8 @@ function escapeAttr(str) {
 }
 
 render();
+renderLibrary();
+
 function onCombatantMonsterSaved() {
   saveState();
   render();
@@ -1505,7 +1506,7 @@ function setSetupHidden(hide) {
 document.getElementById('btn-setup').addEventListener('click', () => setSetupHidden(!document.body.classList.contains('setup-hidden')));
 setSetupHidden(!!localStorage.getItem(SETUP_KEY));
 
-// Atajos: ← / → cambian de turno, D enfoca el daño y C la cura
+// Atajos: ← / → cambian de turno y D enfoca la cantidad de daño o cura
 document.addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const t = e.target;
@@ -1513,8 +1514,8 @@ document.addEventListener('keydown', (e) => {
   const k = e.key.toLowerCase();
   if (k === 'arrowright') moveTurn(1);
   else if (k === 'arrowleft') moveTurn(-1);
-  else if (k === 'd' || k === 'c') {
-    const box = document.querySelector(k === 'd' ? '#focus-section .amount-box.dmg' : '#focus-section .amount-box.heal');
+  else if (k === 'd') {
+    const box = document.querySelector('#focus-section .amount-box');
     if (box) { e.preventDefault(); box.focus(); }
   } else return;
 });
